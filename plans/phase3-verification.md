@@ -1,0 +1,69 @@
+# Phase 3 — artifact verification (2026-12-12)
+
+Source: draft prerelease `v1.2.0-rc.2` on unprofessional/jiffydiffy,
+built by CI from PR #10 head 42c8249 (merged to develop as f811c49).
+All five artifacts downloaded fresh and inspected on yharnam.
+Local evidence: `~/dev/jiffydiffy/scratch/rc2-verify/` (screenshots,
+extracted bundles, smoke log).
+
+## Linux — AppImage: SMOKE-TESTED, PASS
+
+- `JiffyDiffy_1.2.0_amd64.AppImage` (82 MB), ELF x86-64 runtime.
+- Extracted with `--appimage-extract` (no fuse needed).
+- Bundles its own `libwebkit2gtk-4.1.so.0` + `libgtk-3.so.0`; `ldd`
+  resolves everything, no missing libs (host has no webkit installed,
+  so this proves self-containment).
+- Launched under a fresh Xvfb display: process stayed alive, window
+  `JiffyDiffy` (800x600) created, zero errors in the smoke log.
+- Screenshot confirms the real UI rendered: Coder/Writer toggle,
+  +0/-0/0 stats, similarity %, S/M/L sizes, both editor panes with
+  line numbers, Reset + Run Diff buttons, sidebar.
+- What was exercised: launch + full UI render. Diff execution was NOT
+  exercised through the GUI (engine already covered by 57 unit tests
+  - CI on the merged head).
+
+## Linux — deb: STRUCTURE-CHECKED, not run
+
+- `jiffy-diffy` 1.2.0 amd64; Depends `libwebkit2gtk-4.1-0, libgtk-3-0`.
+- Layout correct: `/usr/bin/jiffydiffy`, `.desktop` entry, icons.
+- Not installed on yharnam: host lacks the webkit dependency and the
+  AppImage already covers the runtime smoke. On a desktop Ubuntu the
+  deps pull in automatically via apt.
+
+## macOS — universal dmg: STRUCTURE-CHECKED, untested by human hands
+
+- HFS+ volume with `JiffyDiffy.app`, `Applications` symlink, volume icon.
+- `Contents/Info.plist`: version 1.2.0, identifier `com.power.jiffydiffy`,
+  `LSMinimumSystemVersion` 12.0, icon wired.
+- Main binary: **Mach-O universal, x86_64 + arm64** (one dmg, both archs).
+- Unsigned by design; Gatekeeper click-path goes in install.html (phase 4).
+- Real launch test = the macbook favor, later.
+
+## Windows — NSIS exe + MSI: STRUCTURE-CHECKED, untested by human hands
+
+- `JiffyDiffy_1.2.0_x64-setup.exe`: NSIS-3 Unicode installer, contains
+  `jiffydiffy.exe` + tauri utils plugin + uninstaller.
+- `JiffyDiffy_1.2.0_x64_en-US.msi`: WiX 3.14, x64 template, embedded
+  cab with the same app binary.
+- Both payloads: **PE32+ GUI x86-64**, 9,085,952 bytes.
+- Hashes differ by exactly TWO bytes at one offset: the embedded
+  installer-type marker reads `MSI` in the msi payload and `NSS` in
+  the nsis payload. Deliberate tauri bundler patch, same binary
+  otherwise. Not a corruption.
+- Unsigned by design; SmartScreen click-path goes in install.html.
+
+## Housekeeping done alongside
+
+- PR #10 merged (squash f811c49 into develop, the default branch;
+  feature branch deleted). Local clone synced.
+- Toolshed HTTPS: cert is live (https serves the catalog, title
+  verified). `https_enforced` flipped to true via the Pages API.
+  The overnight auto-check cron chain kept dying on its delivery
+  step; retired it (job removed) since enforcement is now done.
+
+## Verdict
+
+All five artifacts are structurally sound and version-consistent
+(1.2.0 everywhere). Linux is genuinely smoke-tested with a rendered
+UI. Mac/Windows are honest "built by CI, untested by human hands"
+until someone clicks them. No blockers for phase 4.

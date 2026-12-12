@@ -1,4 +1,4 @@
-# Phased release plan (go given 2026-12-12; phases 1-2 done, parked at phase 3)
+# Phased release plan (go given 2026-12-12; phases 1-3 done, parked at phase 4)
 
 Each phase ends with a checkpoint report to mads. No phase starts until the
 previous one's checkpoint is reported; mads can redirect or pause at any
@@ -69,7 +69,7 @@ point the catalog "Get it" at the walkthrough. Mac smoke-test favor
 ## Status + checkpoint log
 
 - [x] Catalog live at toolshed.devcru.org (Pages enabled; HTTPS cert
-      still provisioning at park time, enforcement cron was scheduled)
+      landed + enforcement enabled 2026-12-12 ~13:00 EST)
 - [x] Phase 1 recon: plans/recon-findings.md; adjustments approved
 - [x] Phase 2 checkpoint (2026-12-12 ~03:00 EST): workflow complete as
       PR #10 (feat/release-pipeline, head 42c8249). RC tag v1.2.0-rc.2:
@@ -80,8 +80,13 @@ point the catalog "Get it" at the walkthrough. Mac smoke-test favor
       (fixed: find -type f + idempotent upload). rc.2 attempt 1 hit a
       transient GitHub artifact-service timeout on mac upload (rerun
       green). rc.1 tag + draft deleted.
-- [ ] Phase 3: artifact verification (linux smoke on yharnam, mac/win
-      structure-check, honest labels)
+- [x] Phase 3 checkpoint (2026-12-12 ~13:00 EST): PR #10 merged
+      (squash f811c49 → develop). plans/phase3-verification.md:
+      AppImage launch-smoke PASS with rendered-UI screenshot, deb
+      structure-checked (deps noted), dmg universal x86_64+arm64 +
+      plist 1.2.0 verified, win exe/msi PE32+ x64 verified (2-byte
+      installer-marker diff explained). Toolshed https enforcement
+      enabled, checker cron retired.
 - [ ] Phase 4: install.html guide page
 - [ ] Phase 5: real v1.2.0 release + catalog link swaps
 - [ ] Phase 6: lockbox source release
@@ -92,3 +97,9 @@ point the catalog "Get it" at the walkthrough. Mac smoke-test favor
 Resume at phase 3. First moves: review/merge PR #10, download the rc.2
 AppImage/deb and smoke on yharnam, structure-check dmg/msi/exe. The RC
 draft stays draft until phase 5 decides: publish it or cut clean v1.2.0.
+
+## Resumed + phase 3 done 2026-12-12 ~13:00 EST
+
+Phase 3 complete (see checkpoint log + phase3-verification.md). Next:
+phase 4, install.html on toolshed + catalog links. The rc.2 draft
+stays draft; phase 5 decides publish-vs-clean-tag.

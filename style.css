@@ -318,7 +318,7 @@ footer {
 /* Lightbox (assets/lightbox.js) */
 
 figure.shot img.zoomable {
-  cursor: zoom-in;
+  cursor: pointer;
 }
 
 figure.shot img.zoomable:focus-visible {
@@ -330,13 +330,14 @@ figure.shot img.zoomable:focus-visible {
   position: fixed;
   inset: 0;
   z-index: 50;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  padding: 2rem;
-  background: rgb(0 0 0 / 0.85);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  /* site bg is already near-black: a darker scrim would be invisible.
+     Blur + a lighter frame make the modal read as a modal instead. */
+  background: rgb(9 9 11 / 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .lightbox[hidden] {
@@ -345,21 +346,31 @@ figure.shot img.zoomable:focus-visible {
 
 .lightbox img {
   max-width: min(92vw, 1400px);
-  max-height: 82vh;
-  border: 1px solid var(--border);
+  max-height: calc(100vh - 9rem);
+  border: 1px solid #52525b;
   border-radius: var(--radius);
-  box-shadow: 0 8px 30px rgb(0 0 0 / 0.5);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.6),
+    0 12px 40px rgb(0 0 0 / 0.7);
 }
 
 .lightbox-cap {
+  position: absolute;
+  bottom: 3.25rem;
+  left: 50%;
+  transform: translateX(-50%);
   margin: 0;
-  max-width: 60rem;
+  width: min(92vw, 60rem);
   color: var(--muted-foreground);
   font-size: 0.875rem;
   text-align: center;
 }
 
 .lightbox-close {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
   appearance: none;
   border: 1px solid var(--border);
   border-radius: calc(var(--radius) - 2px);

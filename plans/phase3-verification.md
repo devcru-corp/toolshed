@@ -95,6 +95,7 @@ picker w/ Plain Text default (8a948b4).
 Release cut via the new repeatable pipeline `scripts/release.mjs`
 (commit d562ab8): bump 3 version fields + Cargo.lock, local test gate,
 commit+tag+push, wait release.yml, publish draft with notes, verify.
+
 - Tag v1.2.1 at cc04243; CI run 49028129183 green.
 - Published: 5 artifacts, all named 1.2.1; releases/latest -> v1.2.1;
   AppImage download URL 200 (verified fresh via curl 16:56 EST).
@@ -105,3 +106,12 @@ commit+tag+push, wait release.yml, publish draft with notes, verify.
 - Honesty labels: CI-built; mac human smoke passed on v1.2.0 (same install
   path), 1.2.1 re-smoke pending; Windows CI-built untested.
 - install.html filenames bumped 1.2.0 -> 1.2.1 (8 references).
+
+### 1.2.1 mac re-smoke: PASSED (mads, 2026-12-12 ~17:06 EST)
+
+Human eyes on his Ventura Apple-silicon macbook: ghost bands snug on the
+hovered hunk's lines in both panes, prose plain (Plain Text default),
+picker live in the toolbar, word red/green confined to the hunk panel.
+Receipt: `assets/mac-smoke-1.2.1.png`. Release notes verification line
+flipped to mac-passed on 1.2.1 via gh release edit. Windows remains the
+only CI-built-untested platform.

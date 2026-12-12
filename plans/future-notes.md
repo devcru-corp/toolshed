@@ -1,13 +1,17 @@
 # Future notes (mads, 2026-12-12)
 
-Catalog polish, parked until the apps themselves are ready:
+Catalog polish:
 
-- **Icons/logos per app.** Both JiffyDiffy and Lockbox should have actual app
-  icons (repo-side work first: icon assets + app bundling), then the catalog
-  entries get the logo next to the name.
-- **GUI screenshots.** Each catalog entry gets a screenshot of the app.
-  Requires the apps to be in a screenshot-worthy state; JiffyDiffy first
-  (it has a working UI), Lockbox when its build is verified.
+- [x] **Icons/logos per app.** Both repos already ship real icon sets
+      (src-tauri/icons). Catalog entries now show the 128px icon next to
+      the name (assets/, 2026-12-12).
+- [x] **JiffyDiffy GUI screenshot.** Captured from the SHIPPED Linux
+      AppImage (rc.2/v1.2.0 binary) driven via X-level input on yharnam:
+      real diff, word-level highlighting + hunk view. assets/
+      jiffydiffy-screenshot.png, in the catalog entry.
+- [ ] **Lockbox GUI screenshot.** Waits on the mac build smoke test
+      (mads's macbook); can't build a mac app on linux. Add after that
+      favor lands.
 
 ## Releases (next concrete step)
 

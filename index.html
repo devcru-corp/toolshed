@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Toolshed · devcru</title>
+    <meta
+      name="description"
+      content="Small, useful tools from devcru. Free to use, no warranty."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1><span aria-hidden="true">⚒</span> toolshed</h1>
+      <p>
+        Small tools we built and left on the shelf. Take what's useful. Some are
+        polished, some are seeds. None come with support.
+      </p>
+    </header>
+
+    <main>
+      <!--
+        TOOL LIST. To add a tool, copy one <article class="tool"> block below,
+        paste it at the end of this list, and edit the text and links.
+        Status labels: tag-active, tag-seed, tag-reference (see style.css).
+      -->
+      <ul class="tools">
+        <li>
+          <article class="tool">
+            <h2>JiffyDiffy</h2>
+            <p class="tags">
+              <span class="tag tag-active">active</span>
+              <span class="tag">desktop app</span>
+            </p>
+            <p>
+              Fast side-by-side text diff with word-level highlighting. Paste
+              two texts, see what changed. Built with Tauri and Rust.
+            </p>
+            <p class="links">
+              <!-- No releases yet: swap to /releases/latest once one ships. -->
+              <a class="get" href="https://github.com/unprofessional/jiffydiffy"
+                >Get it</a
+              >
+              <a href="https://github.com/unprofessional/jiffydiffy">Source</a>
+            </p>
+          </article>
+        </li>
+
+        <li>
+          <article class="tool">
+            <h2>Lockbox</h2>
+            <p class="tags">
+              <span class="tag tag-active">active</span>
+              <span class="tag">macOS</span>
+              <span class="tag">build it yourself</span>
+            </p>
+            <p>
+              A 2FA code app for your Mac that keeps everything on your Mac.
+              Shows your six-digit sign-in codes from one encrypted file: no
+              cloud, no account, no networking code at all.
+            </p>
+            <p class="links">
+              <!-- No releases yet: swap to /releases/latest once one ships. -->
+              <a class="get" href="https://github.com/unprofessional/lockbox"
+                >Get it</a
+              >
+              <a href="https://github.com/unprofessional/lockbox">Source</a>
+            </p>
+          </article>
+        </li>
+      </ul>
+    </main>
+
+    <footer>
+      <p>Built by devcru. Free to use, no warranty.</p>
+    </footer>
+  </body>
+</html>

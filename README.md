@@ -7,13 +7,14 @@ support commitment.
 Plain static HTML and CSS. No framework, no build step, no npm. What's in
 this repo is exactly what GitHub Pages serves.
 
-| File         | What it is                                       |
-| ------------ | ------------------------------------------------ |
-| `index.html` | The catalog page                                 |
-| `style.css`  | All styling                                      |
-| `CNAME`      | Custom domain for Pages (`toolshed.devcru.org`)  |
-| `.nojekyll`  | Stops Pages from running Jekyll                  |
-| `plans/`     | Briefs and planning notes (not part of the site) |
+| File           | What it is                                       |
+| -------------- | ------------------------------------------------ |
+| `index.html`   | The catalog page                                 |
+| `install.html` | Install guide: unsigned-app click-paths per OS   |
+| `style.css`    | All styling                                      |
+| `CNAME`        | Custom domain for Pages (`toolshed.devcru.org`)  |
+| `.nojekyll`    | Stops Pages from running Jekyll                  |
+| `plans/`       | Briefs and planning notes (not part of the site) |
 
 ## Adding a tool
 

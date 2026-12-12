@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Installing · Toolshed</title>
+    <meta
+      name="description"
+      content="Exact install steps for devcru's unsigned apps: Gatekeeper, SmartScreen and AppImage click-paths, plus Lockbox's build-it-yourself walkthrough."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1><span aria-hidden="true">⚒</span> installing from the shed</h1>
+      <p>
+        Everything here is unsigned on purpose. No paid certificates, no
+        notarization, so your operating system will warn you about these apps.
+        That's expected. Below are the exact clicks that get you past the
+        warnings, per platform. <a href="index.html">Back to the catalog</a>.
+      </p>
+    </header>
+
+    <main class="guide">
+      <section id="jiffydiffy">
+        <h2>JiffyDiffy</h2>
+        <p>
+          Grab the file for your system from the
+          <a href="https://github.com/unprofessional/jiffydiffy/releases/latest"
+            >latest release</a
+          >, then follow your platform below.
+        </p>
+
+        <h3 id="macos">macOS</h3>
+        <p class="tags">
+          <span class="tag">macOS 12+</span>
+          <span class="tag">Intel + Apple Silicon</span>
+        </p>
+        <ol>
+          <li>
+            Download <code>JiffyDiffy_1.2.0_universal.dmg</code>. One file, both
+            Mac chip families.
+          </li>
+          <li>Open the dmg and drag JiffyDiffy into Applications.</li>
+          <li>
+            First launch: <strong>right-click</strong> (or Control-click) the
+            app in Applications, choose <strong>Open</strong>, then
+            <strong>Open</strong> again in the dialog. A normal double-click
+            gets blocked; the right-click path tells Gatekeeper you meant it.
+            After this once, regular launches work.
+          </li>
+          <li>
+            If you instead see "JiffyDiffy is damaged and can't be opened",
+            that's the quarantine flag on downloaded unsigned apps. In Terminal:
+            <pre><code>xattr -dr com.apple.quarantine /Applications/JiffyDiffy.app</code></pre>
+            Then open it normally.
+          </li>
+        </ol>
+
+        <h3 id="windows">Windows</h3>
+        <p class="tags">
+          <span class="tag">64-bit Windows 10+</span>
+        </p>
+        <ol>
+          <li>
+            Download <code>JiffyDiffy_1.2.0_x64-setup.exe</code>, or the
+            <code>.msi</code> if you prefer. Same app inside, pick either.
+          </li>
+          <li>
+            Run it. SmartScreen says "Windows protected your PC": click
+            <strong>More info</strong>, then <strong>Run anyway</strong>.
+          </li>
+          <li>
+            On the <code>.msi</code> path you may get an "unknown publisher"
+            prompt instead: choose <strong>Run</strong> / <strong>Yes</strong>.
+          </li>
+          <li>
+            Standard installer from there. JiffyDiffy lands in your Start menu.
+          </li>
+        </ol>
+
+        <h3 id="linux">Linux</h3>
+        <p class="tags">
+          <span class="tag">x86-64</span>
+          <span class="tag">AppImage or deb</span>
+        </p>
+        <p><strong>AppImage</strong> (any distro, no install):</p>
+        <ol>
+          <li>Download <code>JiffyDiffy_1.2.0_amd64.AppImage</code>.</li>
+          <li>
+            Make it executable and run it:
+            <pre><code>chmod +x JiffyDiffy_1.2.0_amd64.AppImage
+./JiffyDiffy_1.2.0_amd64.AppImage</code></pre>
+          </li>
+          <li>
+            If it complains about FUSE (common on newer Ubuntu), either
+            <code>sudo apt install libfuse2</code> or skip FUSE entirely:
+            <pre><code>./JiffyDiffy_1.2.0_amd64.AppImage --appimage-extract
+./squashfs-root/AppRun</code></pre>
+          </li>
+        </ol>
+        <p><strong>deb</strong> (Debian / Ubuntu):</p>
+        <ol>
+          <li>Download <code>JiffyDiffy_1.2.0_amd64.deb</code>.</li>
+          <li>
+            Install it with apt so the dependencies (WebKitGTK 4.1, GTK 3) come
+            along automatically:
+            <pre><code>sudo apt install ./JiffyDiffy_1.2.0_amd64.deb</code></pre>
+          </li>
+          <li>Launch from your app grid, or run <code>jiffydiffy</code>.</li>
+        </ol>
+
+        <p class="note">
+          Honest status: the Linux build is launch-tested on our own machine.
+          The macOS and Windows builds come straight from CI and haven't been
+          clicked by human hands yet. If something misbehaves, open an issue on
+          the repo.
+        </p>
+      </section>
+
+      <section id="lockbox">
+        <h2>Lockbox</h2>
+        <p class="tags">
+          <span class="tag">macOS only</span>
+          <span class="tag">build it yourself</span>
+        </p>
+        <p>
+          Lockbox is the opposite of a download. It guards your 2FA secrets with
+          keys bound to your Mac's hardware, so there is no binary to hand out:
+          you build it yourself, on your own Mac, and macOS trusts it because
+          you made it. A copied build gets blocked and its updater won't work.
+          That's the design, not a bug.
+        </p>
+        <p>
+          The full walkthrough lives in the repo README:
+          <a
+            href="https://github.com/unprofessional/lockbox/blob/master/README.md#install"
+            >Lockbox install steps</a
+          >. The short version:
+        </p>
+        <ol>
+          <li>
+            An Apple-silicon Mac on macOS 12 or later, an admin account, and
+            about 20 minutes plus 15 GB of free disk for the first build.
+          </li>
+          <li>
+            Install the toolchain: Apple command line tools (<code
+              >xcode-select --install</code
+            >), Rust (<code>rustup</code>), Node.js 22+, then
+            <code>cargo install cargo-audit cargo-deny --locked</code>.
+          </li>
+          <li>
+            Clone the released branch and keep the folder where it is (the
+            in-app updater rebuilds from it):
+            <pre><code>git clone --branch master https://github.com/unprofessional/lockbox.git ~/lockbox</code></pre>
+          </li>
+          <li>
+            Build and install:
+            <pre><code>cd ~/lockbox &amp;&amp; npm ci &amp;&amp; npm run release</code></pre>
+            It runs every test and security check, installs into Applications
+            and opens.
+          </li>
+          <li>
+            Pick a master password you won't forget. There is no recovery.
+          </li>
+        </ol>
+        <p>
+          Windows and Linux aren't supported yet; what a port would take is
+          sketched in the repo's
+          <a
+            href="https://github.com/unprofessional/lockbox/tree/master/docs/plans"
+            >docs/plans</a
+          >.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Built by devcru. Free to use, no warranty.
+        <a href="index.html">Back to the catalog</a>.
+      </p>
+    </footer>
+  </body>
+</html>

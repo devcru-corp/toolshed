@@ -1,0 +1,151 @@
+:root {
+  --bg: #1b1a17;
+  --panel: #24221e;
+  --line: #3a362f;
+  --text: #e8e2d6;
+  --muted: #a49c8c;
+  --accent: #d9a441;
+  --active: #8fbf6a;
+  --seed: #6fa8c9;
+  --reference: #c98a6f;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 44rem;
+  padding: 2.5rem 1.25rem 2rem;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    1rem/1.6 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+header {
+  border-bottom: 1px dashed var(--line);
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font:
+    700 2rem/1.2 ui-monospace,
+    "SF Mono",
+    Menlo,
+    Consolas,
+    monospace;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+
+header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.tools {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.tool {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  padding: 1.1rem 1.25rem;
+}
+
+.tool h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.tool p {
+  margin: 0.5rem 0 0;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tag {
+  font:
+    0.75rem/1 ui-monospace,
+    "SF Mono",
+    Menlo,
+    Consolas,
+    monospace;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--muted);
+}
+
+.tag-active {
+  color: var(--active);
+  border-color: currentColor;
+}
+
+.tag-seed {
+  color: var(--seed);
+  border-color: currentColor;
+}
+
+.tag-reference {
+  color: var(--reference);
+  border-color: currentColor;
+}
+
+.links {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 0.9rem !important;
+}
+
+a {
+  color: var(--accent);
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--text);
+}
+
+a.get {
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.35rem 0.9rem;
+  border-radius: 4px;
+}
+
+a.get:hover,
+a.get:focus-visible {
+  background: var(--text);
+  color: var(--bg);
+}
+
+footer {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+}

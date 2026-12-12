@@ -1,4 +1,4 @@
-# Phased release plan (go given 2026-12-12; phases 1-3 done, parked at phase 4)
+# Phased release plan (go given 2026-12-12; ALL SIX PHASES DONE 2026-12-12)
 
 Each phase ends with a checkpoint report to mads. No phase starts until the
 previous one's checkpoint is reported; mads can redirect or pause at any
@@ -87,9 +87,21 @@ point the catalog "Get it" at the walkthrough. Mac smoke-test favor
       plist 1.2.0 verified, win exe/msi PE32+ x64 verified (2-byte
       installer-marker diff explained). Toolshed https enforcement
       enabled, checker cron retired.
-- [ ] Phase 4: install.html guide page
-- [ ] Phase 5: real v1.2.0 release + catalog link swaps
-- [ ] Phase 6: lockbox source release
+- [x] Phase 4 checkpoint (2026-12-12 ~13:15 EST): install.html live at
+      toolshed.devcru.org/install.html (commit ef3fd2f), three OS
+      click-path sections + lockbox walkthrough, catalog install-help
+      links + header pointer, both pages screenshot-verified.
+- [x] Phase 5 checkpoint (2026-12-12 ~13:25 EST): v1.2.0 PUBLIC at
+      github.com/unprofessional/jiffydiffy/releases/tag/v1.2.0, all 5
+      artifacts, notes carry the unsigned-by-design story + guide link + honest per-platform status. CI run 49008410038 all green.
+      releases/latest 302s to v1.2.0, AppImage download URL 200.
+      Catalog Get it swapped + live-verified (Pages build 18:25:47Z).
+      rc.2 draft + tag deleted (test cleanup per plan rules).
+- [x] Phase 6 checkpoint (2026-12-12 ~13:25 EST): lockbox v1.1.0 tag on
+      master 0eea5c9, SOURCE release live with walkthrough notes +
+      honest tested-config table. Catalog Get it → README#install,
+      live-verified. Mac smoke-test favor (mads's macbook) remains a
+      later nice-to-have, not a blocker.
 - [ ] icons + screenshots (future-notes.md)
 
 ## Parked 2026-12-12 ~03:00 EST (mads sleeping)
@@ -103,3 +115,13 @@ draft stays draft until phase 5 decides: publish it or cut clean v1.2.0.
 Phase 3 complete (see checkpoint log + phase3-verification.md). Next:
 phase 4, install.html on toolshed + catalog links. The rc.2 draft
 stays draft; phase 5 decides publish-vs-clean-tag.
+
+## All phases done 2026-12-12 ~13:25 EST (mads: "yep, all you")
+
+Phases 4-6 ran in one pass with checkpoint reports. Decision at phase
+5: cut clean v1.2.0 on the merged develop head (tree byte-identical
+to rc.2's build head, verified with git diff) rather than publishing
+the RC. Both apps now have real releases and the catalog points at
+them. Remaining nice-to-haves: icons/screenshots refresh
+(future-notes.md), mac human smoke test, lockbox cross-platform port
+(ideas doc).

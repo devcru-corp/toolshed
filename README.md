@@ -31,12 +31,12 @@ this repo is exactly what GitHub Pages serves.
 
 ## Links still to swap
 
-These repos had no releases when the site launched, so **Get it** points at
-the repo root. Change them to `/releases/latest` once a release ships:
+None. Both launch tools have releases (2026-12-12):
 
-- JiffyDiffy: `https://github.com/unprofessional/jiffydiffy`
-- Lockbox: `https://github.com/unprofessional/lockbox` (currently
-  build-from-source only)
+- JiffyDiffy: v1.2.0 binaries, **Get it** → `/releases/latest`.
+- Lockbox: source release v1.1.0. **Get it** points at the build
+  walkthrough (`README.md#install` on master), because lockbox is
+  build-it-yourself by design; the release page carries the same link.
 
 ## Hosting
 

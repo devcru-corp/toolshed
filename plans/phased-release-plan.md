@@ -1,4 +1,4 @@
-# Phased release plan (awaiting mads's go, 2026-12-12)
+# Phased release plan (go given 2026-12-12; phases 1-2 done, parked at phase 3)
 
 Each phase ends with a checkpoint report to mads. No phase starts until the
 previous one's checkpoint is reported; mads can redirect or pause at any
@@ -39,18 +39,22 @@ chmod/fuse). Text-first; real dialog screenshots added later when
 available (mac via macbook). Link it from each catalog entry.
 **Checkpoint:** guide live on toolshed.devcru.org.
 
-## Phase 5 — Real release v0.1.0 (jiffydiffy)
+## Phase 5 — Real release v1.2.0 (jiffydiffy)
 
-Cut v0.1.0, publish the release (notes: unsigned-by-design + guide
+Cut v1.2.0 (repo version is already 1.2.0; adjustment approved at phase 1
+checkpoint), publish the release (notes: unsigned-by-design + guide
 link + per-platform status from phase 3). Swap catalog Get it links to
 /releases/latest. Verify the live site + download path end to end.
 **Checkpoint:** public release live, catalog pointing at it.
 
-## Phase 6 — Lockbox repeat
+## Phase 6 — Lockbox source release (reshaped, approved)
 
-Same 2→5 pattern for lockbox, adjusted for its build config (mac-first).
-Mac smoke-test favor from mads/macbook requested here if not earlier.
-**Checkpoint:** lockbox release live, catalog updated.
+Lockbox is build-it-yourself by design (Secure Enclave, local signing,
+git-rebuild updater; see recon-findings.md). No binary pipeline. Tag
+master, cut a GitHub SOURCE release with install-walkthrough link,
+point the catalog "Get it" at the walkthrough. Mac smoke-test favor
+(mads's macbook) verifies the walkthrough end to end.
+**Checkpoint:** lockbox source release live, catalog updated.
 
 ## Rules for all phases
 
@@ -61,3 +65,30 @@ Mac smoke-test favor from mads/macbook requested here if not earlier.
   with the actual error, no silent third retry.
 - Test tags/releases get cleaned up or clearly marked RC; the public
   catalog only ever points at real releases.
+
+## Status + checkpoint log
+
+- [x] Catalog live at toolshed.devcru.org (Pages enabled; HTTPS cert
+      still provisioning at park time, enforcement cron was scheduled)
+- [x] Phase 1 recon: plans/recon-findings.md; adjustments approved
+- [x] Phase 2 checkpoint (2026-12-12 ~03:00 EST): workflow complete as
+      PR #10 (feat/release-pipeline, head 42c8249). RC tag v1.2.0-rc.2:
+      mac/win/linux builds + release job ALL GREEN. Draft prerelease
+      v1.2.0-rc.2 holds 5 artifacts: universal dmg, AppImage, deb,
+      NSIS exe, msi. PR #10 awaits review/merge.
+      Failure history: rc.1 died on a directory glob in the release step
+      (fixed: find -type f + idempotent upload). rc.2 attempt 1 hit a
+      transient GitHub artifact-service timeout on mac upload (rerun
+      green). rc.1 tag + draft deleted.
+- [ ] Phase 3: artifact verification (linux smoke on yharnam, mac/win
+      structure-check, honest labels)
+- [ ] Phase 4: install.html guide page
+- [ ] Phase 5: real v1.2.0 release + catalog link swaps
+- [ ] Phase 6: lockbox source release
+- [ ] icons + screenshots (future-notes.md)
+
+## Parked 2026-12-12 ~03:00 EST (mads sleeping)
+
+Resume at phase 3. First moves: review/merge PR #10, download the rc.2
+AppImage/deb and smoke on yharnam, structure-check dmg/msi/exe. The RC
+draft stays draft until phase 5 decides: publish it or cut clean v1.2.0.

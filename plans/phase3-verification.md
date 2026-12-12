@@ -85,3 +85,23 @@ tinted the deleted word in the original editor but no green twin was
 visible in the new editor. Code path: App.tsx onHoverHunk sets both
 ghostA and ghostB. Asked mads to re-hover and watch both panes; if
 the asymmetry reproduces it's a real bug to chase.
+
+## Addendum: v1.2.1 patch release (2026-12-12, ~16:30-16:55 EST)
+
+Two fixes from the v1.2.0 mac smoke, both Claude-reviewed (browser-measured)
+and merged to develop: #11 ghost band geometry (511aab9), #12 language
+picker w/ Plain Text default (8a948b4).
+
+Release cut via the new repeatable pipeline `scripts/release.mjs`
+(commit d562ab8): bump 3 version fields + Cargo.lock, local test gate,
+commit+tag+push, wait release.yml, publish draft with notes, verify.
+- Tag v1.2.1 at cc04243; CI run 49028129183 green.
+- Published: 5 artifacts, all named 1.2.1; releases/latest -> v1.2.1;
+  AppImage download URL 200 (verified fresh via curl 16:56 EST).
+- Script bug found+fixed post-run: verify step read
+  asset.browser_download_url which gh's asset json omits -> curl with
+  empty URL crashed AFTER publish; release itself was fine. Fix builds
+  the download URL from tag+name.
+- Honesty labels: CI-built; mac human smoke passed on v1.2.0 (same install
+  path), 1.2.1 re-smoke pending; Windows CI-built untested.
+- install.html filenames bumped 1.2.0 -> 1.2.1 (8 references).

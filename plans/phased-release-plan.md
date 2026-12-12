@@ -102,6 +102,12 @@ point the catalog "Get it" at the walkthrough. Mac smoke-test favor
       honest tested-config table. Catalog Get it → README#install,
       live-verified. Mac smoke-test favor (mads's macbook) remains a
       later nice-to-have, not a blocker.
+- [x] Mac human smoke (2026-12-12 ~15:23 EST): mads verified install +
+      Gatekeeper path + word-level diff on Ventura Apple silicon.
+      Public labels flipped (install.html note, v1.2.0 release notes).
+      Guide gained his two real dialog screenshots. Windows remains
+      the only CI-built-untested platform. See phase3-verification.md
+      addendum.
 - [ ] icons + screenshots (future-notes.md)
 
 ## Parked 2026-12-12 ~03:00 EST (mads sleeping)

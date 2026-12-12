@@ -67,3 +67,21 @@ All five artifacts are structurally sound and version-consistent
 (1.2.0 everywhere). Linux is genuinely smoke-tested with a rendered
 UI. Mac/Windows are honest "built by CI, untested by human hands"
 until someone clicks them. No blockers for phase 4.
+
+## Addendum 2026-12-12 ~15:23 EST: macOS HUMAN-VERIFIED
+
+mads ran the mac smoke on his Ventura Apple-silicon macbook:
+dmg install, the Gatekeeper double-click wall (Eject/Cancel variant),
+the right-click Open confirmation with the Open button, then a live
+word-level diff (brown→sly, over→above, added line) with correct
+hunk rendering. Screenshot: ../assets/mac-smoke.png. His two dialog
+shots are now the guide's macOS figures (assets/gatekeeper-dialog.png,
+assets/gatekeeper-confirm.png). Public labels updated: install.html
+note + v1.2.0 release notes now say macOS human-verified; Windows
+remains CI-built-untested.
+
+Open question from the same screenshot: the hunk-hover ghost preview
+tinted the deleted word in the original editor but no green twin was
+visible in the new editor. Code path: App.tsx onHoverHunk sets both
+ghostA and ghostB. Asked mads to re-hover and watch both panes; if
+the asymmetry reproduces it's a real bug to chase.

@@ -24,6 +24,8 @@
 
   /* Hover highlight for clickable screenshots. */
   --highlight: #3b82f6;
+  /* Resting border: a faint off-white blue so screenshots read as clickable. */
+  --highlight-soft: color-mix(in srgb, #bfdbfe 45%, transparent);
 
   --font-sans:
     ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -322,6 +324,7 @@ footer {
 
 figure.shot img.zoomable {
   cursor: pointer;
+  border: 2px solid var(--highlight-soft);
   transition:
     border-color 0.15s,
     box-shadow 0.15s;

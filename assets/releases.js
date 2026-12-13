@@ -26,9 +26,14 @@ const RELEASES = {
 
 (() => {
   // Cache live answers for an hour per tab, so reloads don't spend GitHub's
-  // 60-requests-per-hour allowance for anonymous visitors.
+  // 60-requests-per-hour allowance for anonymous visitors. A failed lookup
+  // (rate limit, offline) is remembered for 5 minutes, so reloads during an
+  // outage don't keep retrying. Pages left open re-check once the hour is up.
   const CACHE_MS = 60 * 60 * 1000;
+  const FAIL_MS = 5 * 60 * 1000;
+  const TICK_MS = 60 * 1000;
   const current = {};
+  const inFlight = new Set();
 
   const rtf = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
   const UNITS = [
@@ -72,49 +77,70 @@ const RELEASES = {
     });
   };
 
-  const readCache = (key) => {
-    try {
-      const hit = JSON.parse(sessionStorage.getItem(`toolshed:${key}`));
-      if (hit && Date.now() - hit.fetched < CACHE_MS) return hit;
-    } catch {}
-    return null;
+  // sessionStorage can throw (privacy modes, quota): treat that as "no cache".
+  const store = {
+    get(name) {
+      try {
+        return JSON.parse(sessionStorage.getItem(`toolshed:${name}`));
+      } catch {
+        return null;
+      }
+    },
+    set(name, value) {
+      try {
+        sessionStorage.setItem(`toolshed:${name}`, JSON.stringify(value));
+      } catch {}
+    },
   };
-  const writeCache = (key, rel) => {
-    try {
-      sessionStorage.setItem(
-        `toolshed:${key}`,
-        JSON.stringify({ ...rel, fetched: Date.now() }),
-      );
-    } catch {}
-  };
+  const isFresh = (entry, ms) => entry && Date.now() - entry.fetched < ms;
 
-  const used = new Set(
-    [...document.querySelectorAll("[data-version], [data-release]")].map(
-      (el) => el.dataset.version || el.dataset.release,
-    ),
-  );
-
-  used.forEach(async (key) => {
+  const refresh = async (key) => {
     const tool = RELEASES[key];
-    if (!tool) return;
-    current[key] = readCache(key) || tool.fallback;
-    render(key);
-    if (readCache(key)) return;
+    if (!tool || inFlight.has(key)) return;
+    if (isFresh(store.get(key), CACHE_MS)) return;
+    if (isFresh(store.get(`${key}:failed`), FAIL_MS)) return;
+    inFlight.add(key);
     try {
       const res = await fetch(
         `https://api.github.com/repos/${tool.repo}/releases/latest`,
       );
-      if (!res.ok) return;
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
-      if (!data.tag_name || !data.published_at) return;
+      if (!data.tag_name || !data.published_at) throw new Error("bad data");
       current[key] = { tag: data.tag_name, published: data.published_at };
-      writeCache(key, current[key]);
+      store.set(key, { ...current[key], fetched: Date.now() });
       render(key);
     } catch {
-      // Offline or blocked: the fallback stays on screen.
+      // Keep whatever is on screen (last good answer or the fallback).
+      store.set(`${key}:failed`, { fetched: Date.now() });
+    } finally {
+      inFlight.delete(key);
     }
+  };
+
+  const used = new Set(
+    [...document.querySelectorAll("[data-version], [data-release]")]
+      .map((el) => el.dataset.version || el.dataset.release)
+      .filter((key) => RELEASES[key]),
+  );
+
+  // Show the last good answer (even if over an hour old) or the fallback
+  // straight away, then check GitHub if the cache has run out.
+  used.forEach((key) => {
+    const cached = store.get(key);
+    current[key] = cached?.tag ? cached : RELEASES[key].fallback;
+    render(key);
+    refresh(key);
   });
 
-  // Keep "updated 2 minutes ago" honest on a page left open.
-  setInterval(() => used.forEach(render), 60 * 1000);
+  // Every minute: keep "updated 2 minutes ago" honest, and re-check GitHub
+  // on a page left open past the hour.
+  setInterval(
+    () =>
+      used.forEach((key) => {
+        render(key);
+        refresh(key);
+      }),
+    TICK_MS,
+  );
 })();

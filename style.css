@@ -454,3 +454,22 @@ figure.shot img.zoomable:focus-visible {
 .copy-btn.copied {
   color: var(--active);
 }
+
+/* Platform badges double as install-guide jumps. */
+
+a.tag {
+  text-decoration: none;
+  /* platform jumps read a step louder than the status tags */
+  font-size: 0.875rem;
+  padding: 0.35rem 0.7rem;
+}
+
+a.tag:hover,
+a.tag:focus-visible {
+  border-color: currentColor;
+}
+
+.guide section,
+.guide h3 {
+  scroll-margin-top: 1.5rem;
+}

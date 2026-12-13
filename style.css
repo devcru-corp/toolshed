@@ -22,6 +22,9 @@
   --seed: #60a5fa;
   --reference: #fbbf24;
 
+  /* Hover highlight for clickable screenshots. */
+  --highlight: #3b82f6;
+
   --font-sans:
     ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -319,11 +322,25 @@ footer {
 
 figure.shot img.zoomable {
   cursor: pointer;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
 }
 
+/* Blue border + glow says "click to enlarge"; keyboard focus gets the same. */
+figure.shot img.zoomable:hover,
 figure.shot img.zoomable:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
+  border-color: var(--highlight);
+  box-shadow:
+    0 0 0 1px var(--highlight),
+    0 0 18px color-mix(in srgb, var(--highlight) 45%, transparent);
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  figure.shot img.zoomable {
+    transition: none;
+  }
 }
 
 .lightbox {

@@ -473,3 +473,16 @@ a.tag:focus-visible {
 .guide h3 {
   scroll-margin-top: 1.5rem;
 }
+
+/* Live release line (assets/releases.js) */
+
+.release {
+  margin: 0.35rem 0 0.6rem !important;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.release time {
+  color: var(--foreground);
+}

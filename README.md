@@ -29,14 +29,25 @@ this repo is exactly what GitHub Pages serves.
 5. Open `index.html` in a browser to check it, then run
    `npx prettier --write .` before committing.
 
-## Links still to swap
+## Versions
 
-None. Both launch tools have releases (2026-12-12):
+Version numbers live in one place: `assets/releases.js`. The HTML never
+contains one.
 
-- JiffyDiffy: v1.2.0 binaries, **Get it** → `/releases/latest`.
-- Lockbox: source release v1.1.0. **Get it** points at the build
-  walkthrough (`README.md#install` on master), because lockbox is
-  build-it-yourself by design; the release page carries the same link.
+- When a page opens, the script asks GitHub for each tool's latest release
+  and fills in the version line ("v1.3.0 · updated 2 hours ago") and every
+  filename in the install guide.
+- In the HTML, a version is a placeholder:
+  `<span data-version="jiffydiffy">x.y.z</span>`. A version line is
+  `<p class="release" data-release="jiffydiffy" hidden></p>`.
+- Each tool in `RELEASES` has a `fallback` version, shown until GitHub
+  answers and kept if it can't be reached. Bump it when you ship; it only
+  shows when the live lookup fails.
+- Adding a tool: add an entry to `RELEASES`, then use its key in the
+  placeholders above.
+- Exception: the install guide's "Honest status" note names the versions
+  that were actually smoke-tested. That's a record, not the current version,
+  so it stays hand-written.
 
 ## Hosting
 
